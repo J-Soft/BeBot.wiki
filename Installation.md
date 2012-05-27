@@ -1,4 +1,4 @@
-====== Installing BeBot 0.6 ======
+# Installing BeBot 0.6
 
 This installation documentation is a work-in-progress. All contributors are welcome to fix things as they find them.
 
@@ -7,7 +7,7 @@ TO DO:
 
 This bot works for both, Anarchy Online (AO) and Age of Conan (AoC). Some settings and modules only make sense for AO and some make only sense for AoC. Whenever something is only applicable for one of the games, it is marked as "AO only" or "AoC only".
 
-===== Prerequisites (What do you need?) =====
+# Prerequisites (What do you need?)
 To install and run BeBot you need the following:
   * Anarchy Online (free or paid) or Age of Conan
   * PHP version >= 5.2 (PHP 5.3 is highly recommended)
@@ -18,21 +18,21 @@ Optional (helps run it effectively):
   * An "always-on" internet connection
   * A dedicated machine to run the bot
 
-===== Create a player =====
+# Create a player
 A bot is basically a regular player character so you'll need to start AO/AoC and create a character on the appropriate dimension/server. The breed, gender, and profession (AO only) or the class and race (AoC only) is irrelevant for the function of the bot. The name of the character will be the name of the bot. You can use an already existing player.
 
-==== Notes for guild-style bot ====
+## Notes for guild-style bot
 A guild bot needs to be a member of the guild it is to be a bot for. For AO this means that it needs to have the same faction as the guild.
 
-==== Notes on towers (AO only) ====
+## Notes on towers (AO only)
 For tower wars to work as intended the bot needs to be in the top three ranks of an org. This is because the [ALL TOWERS] channel is restricted to these ranks.
 
-===== Install the bot files =====
+# Install the bot files
 To install the bot simply unzip the files to a directory maintaining the directory structure.
 
 **Important:** if you are running on Windows Vista or Windows 7 you must NOT install the bot anywhere below C:\Program Files\ as the operating system will interfere with the normal operation of the bot.
 
-===== Install PHP on Windows =====
+# Install PHP on Windows
 
 We highly recommend installing the parts of PHP you really need instead of a full PHP install.
 First obtain the latest stable release of PHP from http://windows.php.net/download/
@@ -104,15 +104,9 @@ error_log = log/php_errors.log
 extension_dir = "phpext"
 </code>
 
+# Configuring the bot
 
-
-
-
-
-
-====== Configuring the bot ======
-
-===== StartBot.php =====
+## StartBot.php
 Open the file StartBot.php which is located in the install directory in a text editor. Here you need to set the $php_bin to the path and name of your php executable.
 
 If you start the bot from the same directory as the binary php file (for windows "php.exe") you can just enter the name. Otherwise you'll have to enter the name and path of the binary executable (ie C:/Program files/PHP/php.exe or C:\\Programfiles\\PHP\\php.exe or /usr/local/bin/php5). Note that you can use forward slashes (recommended) or double backslashes (not recommended) on windows systems. Using single backslashes WILL NOT WORK as php interpets \ as a special escape character.
@@ -121,7 +115,7 @@ Set $main_php to the location of the "Main.php" file. Once again you can just en
 
 If StartBot.php is in another directory than the bot itself (not recommended) you must specify the complete path to Main.php.
 
-===== conf/Bot.conf =====
+## conf/Bot.conf
 Open the file Bot.conf, which is in the conf directory where you installed the bot, in a text editor.
 Here you will have to enter the AO/AoC username, password, and the name of the bot along with the dimension number (AO only) or server name (AoC only) you would like to run it on.
 
@@ -140,20 +134,20 @@ With "$command_prefix" you can determine what symbol commands start with. The de
 
 The last 4 values are probably best left at default.
 
-==== Guild bot ====
+### Guild bot
 To make a guild bot set "$guildbot" to true. Change "$guild_name" to the exact name of your guild.
 
 **AO only:** Set "$guild_id" to the id of your guild. The easiest way to find out the guild ID is going to http://www.anarchy-online.com/content/community/people/ and finding your guild. The URL will now read something like this: "http://www.anarchy-online.com/org/stats/d/1/name/xxxxxx" where the "xxxxxx" would be your guild ID.
 
 To relay chat to another guild bot you want to set $guild_relay_target = "Name_of_other_guildbot"; If you do not want this feature set $guild_relay_target = False; (note: False, not "False". If you use quotes your bot will attempt to relay to the player named 'False')
 
-==== Raid bot ====
+### Raid bot
 To make a raid bot set "$guildbot" to false and leave "$guild_name" blank. Set "$guild_id" to 0. For a raid bot you most likely want to set $guild_relay_target = false; (note: false, not "false")
 
-===== conf/MySQL.conf =====
+## conf/MySQL.conf
 Set the MySQL username, password, server IP adress or server host name and database name for the bot (see below).
 
-====== Starting the bot ======
+# Starting the bot
   * Open a console (In windows press "Start" => "Run" => enter "cmd" and press enter).
   * Now run the start.php
   * Windows: Navigate to the directory of your bot assuming you have the php.exe in the same directory and write "php start.php".
@@ -161,27 +155,27 @@ Set the MySQL username, password, server IP adress or server host name and datab
 
 The console should now state that the bot is loading the modules, authenticating and connecting. Once this is done (AoC only: wait 5 minutes now) you can log onto an character in-game which you have configured as "superadmin". You should now be able to talk to the bot.
 
-===== Playing while running the bot (AO only) =====
+# Playing while running the bot (AO only)
 You can run the bot and play AoC from the same account (with different characters).
 
-===== Playing while running the bot (AoC only) =====
+# Playing while running the bot (AoC only)
 You can run the bot and play AoC from the same account (with different characters). However the bot must connect first and you have to wait at least 5 minutes after logging the bot in, before you can connect with your client. If the bot (re)connects while you are logged in, you get disconnected.
 
-====== In-game setup ======
+# In-game setup
 There is a settings module to handle configuration of most aspects and many modules for BeBot. Most notable is the Security module. To start configuring it send a tell to your bot with "!settings security". For a list of modules whose settings are configurable by the new interface send a tell to your bot with "!settings".
 
-====== Adding and Removing Modules ======
+# Adding and Removing Modules 
 If you do not wish for certain modules to be used by a bot just put an underscore ("_") at the front of the name in the "modules" directory. There are several files already in the distribution that have been commented out in this way: Most notable is _ExampleModule.php which is a template to make your own modules.
 
-===== Installing 3rd party modules =====
+## Installing 3rd party modules
 We recommend you put any 3rd party modules into the directory named custom instead of putting it directly into the modules or core directories. This is because if a 3rd party module has got the same name as a standard module or a module with that name is added later it will be over-written if you upgrade the bot. Modules in the 'custom' directory are never touched by installing upgrades to BeBot.
 
-====== Installing MySQL on windows ======
+# Installing MySQL on windows
 First, you'll need MySQL. Download the Windows Essentials package from MySQL.com. This is a MSI based installer. If it doesn't work for you, go to Microsoft Update to install the latest Windows Installer. 
 
 The installer is simple. 
 
-===== Phase 1: MySQL Installer =====
+## Phase 1: MySQL Installer
   - Click Next.
   - Select Typical, Click Next.
   - Click Install. 
@@ -190,7 +184,7 @@ The installer is simple.
 
 Now you should be in the MySQL Server Instance Configuration Wizzard.
 
-===== Phase 2: MySQL Server Instance Configuration Wizzard =====
+## Phase 2: MySQL Server Instance Configuration Wizzard
   - Click Next.
   - Select Detailed Configuration, Click Next.
   - Select Developer Machine, Click Next.
@@ -206,14 +200,14 @@ Now you should be in the MySQL Server Instance Configuration Wizzard.
 
 At this point, you have MySQL installed and configured, but you haven't yet created a MySQL database. 
 
-===== Phase 3: Logging into MySQL =====
+## Phase 3: Logging into MySQL
   - Open a command prompt. (Start > Run > CMD, Click OK)
   - In the command prompt, enter the command mysql -u root -p
   - Enter your root password (You did write it down so you wouldn't forget it right?)
 
 You should now have a MySQL prompt that looks like: mysql>
 
-===== Phase 4: Create a Database and Database User for BeBot =====
+## Phase 4: Create a Database and Database User for BeBot
   - Type CREATE DATABASE databasename CHARACTER SET latin1; (replace databasename with the name of the database you wish to create)
   - Press Enter/Return. 
   - CREATE USER username@localhost; (Change username to the username you want, keep @localhost)
@@ -224,7 +218,7 @@ You should now have a MySQL prompt that looks like: mysql>
   - Press Enter/Return. 
   - Type quit then Enter/Return to exit the MySQL Monitor. 
 
-===== Phase 5: Configure BeBot =====
+## Phase 5: Configure BeBot
   - Edit MySQL.conf, add the values you selected. 
 
     $dbase = "databasename";
@@ -234,12 +228,12 @@ You should now have a MySQL prompt that looks like: mysql>
 
 That's it, you should now be able to start the bot provided PHP is set up correctly.
 
-==== Backing Up and Restoring your Database ====
+# Backing Up and Restoring your Database
 It's reccomended that you backup your database. If the worst happens, you can easily recover. And the command to do so is simple:
 
     mysqldump -u username -p --databases databasename --add-drop-table -a -f  > filename.sql
 
-==== Restoring a database fom a backup ====
+## Restoring a database fom a backup
 To restor the database from a previously made backup:
 
     mysql -u username -p databasename < filename.sql
