@@ -1,4 +1,4 @@
-====== Welcome to the BeBotWiki ======
+# Welcome to the BeBotWiki
 
 This is a wiki aiming to document BeBot better.
 
